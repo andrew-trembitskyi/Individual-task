@@ -1,0 +1,32 @@
+{% extends 'board_app/base.html' %}
+{% block title %}Вхід — Sairi-project{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="sairi-panel">
+                <h4 class="mb-3 text-center">Вхід у <span class="text-danger">Sairi-project</span></h4>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Логін</label>
+                        <input type="text" name="username" class="form-control sairi-input" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Пароль</label>
+                        <input type="password" name="password" class="form-control sairi-input" required>
+                    </div>
+                    {% if form.errors %}
+                        <div class="alert alert-danger py-2 small">Невірний логін або пароль.</div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-cherry w-100">Увійти</button>
+                </form>
+                <div class="text-center mt-3 small text-secondary">
+                    Немає акаунту? <a href="{% url 'register' %}" class="text-danger">Зареєструватися</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

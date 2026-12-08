@@ -1,0 +1,30 @@
+{% extends 'board_app/base.html' %}
+{% block title %}Реєстрація — Sairi-project{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="sairi-panel">
+                <h4 class="mb-3 text-center">Реєстрація в <span class="text-danger">Sairi-project</span></h4>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-cherry w-100">Створити акаунт</button>
+                </form>
+                <div class="text-center mt-3 small text-secondary">
+                    Вже є акаунт? <a href="{% url 'login' %}" class="text-danger">Увійти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

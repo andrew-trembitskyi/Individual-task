@@ -1,0 +1,404 @@
+:root {
+    --bg-main: #141416;
+    --bg-panel: #1e1e22;
+    --bg-card: #25252b;
+    --bg-hover: #2e2e36;
+    --border-color: #34343d;
+    --text-main: #f2f2f5;
+    --text-muted: #9b9ba6;
+    --cherry: #7a162b;
+    --cherry-hover: #9e1c37;
+    --cherry-soft: rgba(122, 22, 43, 0.22);
+    --cherry-border: #a8203d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Навігаційна панель */
+.sairi-navbar {
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+}
+
+.sairi-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-main);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sairi-brand-badge {
+    background: linear-gradient(135deg, var(--cherry), #4a0b18);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: 1px solid var(--cherry-border);
+}
+
+/* Кнопки */
+.btn-cherry {
+    background-color: var(--cherry);
+    color: #ffffff;
+    border: 1px solid var(--cherry-border);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-cherry:hover, .btn-cherry:focus {
+    background-color: var(--cherry-hover);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(158, 28, 55, 0.45);
+}
+
+.btn-dark-outline {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.btn-dark-outline:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--cherry-border);
+    color: #fff;
+}
+
+/* Картки та форми */
+.sairi-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.sairi-board-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.sairi-board-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cherry-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.board-preview-banner {
+    height: 110px;
+    background-color: #18181c;
+    background-image: radial-gradient(#383842 1px, transparent 1px);
+    background-size: 16px 16px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.board-preview-sticky {
+    width: 48px;
+    height: 44px;
+    background-color: var(--cherry);
+    border-radius: 4px;
+    transform: rotate(-6deg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.sairi-input {
+    background-color: #161619 !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 8px;
+}
+
+.sairi-input:focus {
+    border-color: var(--cherry-border) !important;
+    box-shadow: 0 0 0 0.2rem var(--cherry-soft) !important;
+}
+
+/* Профіль */
+.profile-avatar-lg {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--cherry-border);
+    box-shadow: 0 0 20px var(--cherry-soft);
+}
+
+.profile-monogram {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cherry), #360812);
+    border: 3px solid var(--cherry-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 auto;
+}
+
+.skill-badge {
+    background-color: var(--cherry-soft);
+    color: #f5b8c4;
+    border: 1px solid var(--cherry-border);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    display: inline-block;
+    margin: 2px;
+}
+
+/* ==================== СТИЛІ ІНТЕРАКТИВНОЇ ДОШКИ MIRO ==================== */
+.workspace-wrapper {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 58px);
+    overflow: hidden;
+    background-color: #16161a;
+    user-select: none;
+}
+
+.grid-dots {
+    background-image: radial-gradient(#353540 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+}
+
+.grid-grid {
+    background-image:
+        linear-gradient(to right, #232329 1px, transparent 1px),
+        linear-gradient(to bottom, #232329 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.grid-plain {
+    background-image: none;
+}
+
+#canvas-world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10000px;
+    height: 10000px;
+    transform-origin: 0 0;
+}
+
+/* Ліва панель інструментів */
+.miro-toolbar {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.tool-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+    background-color: var(--bg-hover);
+    color: #fff;
+}
+
+.tool-btn.active {
+    background-color: var(--cherry);
+    color: #fff;
+    border-color: var(--cherry-border);
+    box-shadow: 0 0 12px var(--cherry-soft);
+}
+
+/* Нижня панель масштабу */
+.miro-bottom-bar {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.color-palette-bar {
+    position: absolute;
+    left: 74px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.color-swatch:hover, .color-swatch.selected {
+    transform: scale(1.2);
+    border-color: #fff;
+}
+
+/* Елементи на дошці */
+.board-item {
+    position: absolute;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    cursor: grab;
+    transition: box-shadow 0.15s ease;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.board-item:active {
+    cursor: grabbing;
+}
+
+.board-item.selected {
+    outline: 2px solid #d9385a;
+    box-shadow: 0 0 0 4px rgba(122, 22, 43, 0.35), 0 12px 28px rgba(0, 0, 0, 0.6);
+    z-index: 50 !important;
+}
+
+.board-item-sticky {
+    padding: 14px;
+    color: #f8f8fa;
+}
+
+.board-item-card {
+    padding: 14px;
+    border-top: 4px solid var(--cherry-border);
+    color: #f0f0f5;
+}
+
+.board-item-circle {
+    border-radius: 50% !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.board-item-image {
+    padding: 4px;
+    background-color: #1e1e22;
+}
+
+.board-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+}
+
+.board-item-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    outline: none;
+}
+
+.board-item-body {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    flex-grow: 1;
+    outline: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.resize-handle {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    border-right: 2px solid rgba(255, 255, 255, 0.65);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 2px;
+    background: rgba(20, 20, 22, 0.45);
+}
+
+.delete-item-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #9e1c37;
+    color: #fff;
+    border: 1px solid #fff;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 60;
+}
+
+.board-item.selected .delete-item-btn {
+    display: flex;
+}

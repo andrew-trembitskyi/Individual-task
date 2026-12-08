@@ -1,0 +1,107 @@
+{% extends 'board_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ board.title }} — Дошка Sairi{% endblock %}
+
+{% block navbar_extra %}
+<div class="d-flex align-items-center gap-2 ms-3 ps-3 border-start border-secondary">
+    <span class="fw-semibold text-light">{{ board.title }}</span>
+    <span id="save-status" class="badge bg-dark border border-secondary text-secondary">
+        <i class="bi bi-cloud-check text-success"></i> Збережено
+    </span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="workspace" class="workspace-wrapper grid-{{ board.grid_style }}">
+    <!-- Ліва панель інструментів (Miro Toolbar) -->
+    <div class="miro-toolbar">
+        <button class="tool-btn active" data-tool="select" title="Курсор / Вибір (V)">
+            <i class="bi bi-cursor-fill"></i>
+        </button>
+        <button class="tool-btn" data-tool="pan" title="Рука / Переміщення (H або Пробіл)">
+            <i class="bi bi-hand-index-thumb"></i>
+        </button>
+        <hr class="my-1 border-secondary">
+        <button class="tool-btn" data-tool="sticky" title="Стікер (S)">
+            <i class="bi bi-sticky-fill"></i>
+        </button>
+        <button class="tool-btn" data-tool="card" title="Картка задачі (C)">
+            <i class="bi bi-card-heading"></i>
+        </button>
+        <button class="tool-btn" data-tool="rect" title="Прямокутник (R)">
+            <i class="bi bi-square"></i>
+        </button>
+        <button class="tool-btn" data-tool="circle" title="Коло (O)">
+            <i class="bi bi-circle"></i>
+        </button>
+        <button class="tool-btn" id="btn-add-image" title="Додати зображення (або Ctrl+V)">
+            <i class="bi bi-image"></i>
+        </button>
+        <button class="tool-btn" data-tool="connect" title="З'єднати стрілкою (L)">
+            <i class="bi bi-arrow-up-right"></i>
+        </button>
+        <hr class="my-1 border-secondary">
+        <button class="tool-btn" data-tool="draw" title="Маркер / Малювання (P)">
+            <i class="bi bi-brush"></i>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="Гумка / Стерти намальоване (E)">
+            <i class="bi bi-eraser-fill"></i>
+        </button>
+        <hr class="my-1 border-secondary">
+        <button class="tool-btn" id="btn-undo" title="Скасувати (Ctrl+Z)">
+            <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+        <button class="tool-btn text-danger" id="btn-clear" title="Очистити дошку">
+            <i class="bi bi-trash3"></i>
+        </button>
+    </div>
+
+    <!-- Прихований інпут для вибору зображення -->
+    <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
+
+    <!-- Палітра кольорів -->
+    <div class="color-palette-bar" title="Колір нових або виділених елементів">
+        <div class="color-swatch selected" data-color="#6b1426" style="background:#6b1426;" title="Темно-вишневий"></div>
+        <div class="color-swatch" data-color="#25252b" style="background:#25252b;" title="Темно-сірий"></div>
+        <div class="color-swatch" data-color="#3b1d2a" style="background:#3b1d2a;" title="Бордовий графіт"></div>
+        <div class="color-swatch" data-color="#1b4332" style="background:#1b4332;" title="Темний смарагд"></div>
+        <div class="color-swatch" data-color="#1d3557" style="background:#1d3557;" title="Глибокий синій"></div>
+        <div class="color-swatch" data-color="#6c4615" style="background:#6c4615;" title="Темна охра"></div>
+    </div>
+
+    <!-- Полотно світу -->
+    <div id="canvas-world">
+        <svg id="connections-layer" width="10000" height="10000" style="position:absolute; top:0; left:0; pointer-events:none; overflow:visible;">
+            <defs>
+                <marker id="cherry-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#b82544" />
+                </marker>
+            </defs>
+        </svg>
+        <svg id="drawings-layer" width="10000" height="10000" style="position:absolute; top:0; left:0; pointer-events:none; overflow:visible;"></svg>
+        <div id="elements-layer"></div>
+    </div>
+
+    <!-- Нижня панель масштабування -->
+    <div class="miro-bottom-bar">
+        <button class="btn btn-sm btn-dark-outline" id="zoom-out"><i class="bi bi-dash"></i></button>
+        <span id="zoom-label" class="small fw-semibold px-1">100%</span>
+        <button class="btn btn-sm btn-dark-outline" id="zoom-in"><i class="bi bi-plus"></i></button>
+        <button class="btn btn-sm btn-cherry" id="zoom-reset" title="Центрувати">100%</button>
+    </div>
+</div>
+
+<!-- Передача даних із Django в JS -->
+<script>
+    const BOARD_ID = {{ board.pk }};
+    const SYNC_URL = "{% url 'sync_board_api' board.pk %}";
+    const UPLOAD_IMAGE_URL = "{% url 'upload_board_image' board.pk %}";
+    const CSRF_TOKEN = "{{ csrf_token }}";
+    const INITIAL_BOARD_DATA = {{ board_data_json|safe }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'board_app/js/canvas.js' %}"></script>
+{% endblock %}

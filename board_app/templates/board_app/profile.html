@@ -1,0 +1,106 @@
+{% extends 'board_app/base.html' %}
+
+{% block title %}Профіль {{ user.username }} — Sairi-project{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Картка перегляду профілю -->
+        <div class="col-lg-4">
+            <div class="sairi-panel text-center">
+                {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="Avatar" class="profile-avatar-lg mb-3">
+                {% else %}
+                    <div class="profile-monogram mb-3">{{ user.username|slice:":1"|upper }}</div>
+                {% endif %}
+
+                <h4 class="mb-1">{{ profile.full_name|default:user.username }}</h4>
+                <p class="text-danger fw-semibold mb-2">{{ profile.role }}</p>
+
+                {% if profile.organization %}
+                    <p class="small text-secondary mb-1"><i class="bi bi-building me-1"></i>{{ profile.organization }}</p>
+                {% endif %}
+                {% if profile.location %}
+                    <p class="small text-secondary mb-3"><i class="bi bi-geo-alt me-1"></i>{{ profile.location }}</p>
+                {% endif %}
+
+                {% if profile.bio %}
+                    <p class="small text-light bg-dark p-2 rounded border border-secondary border-opacity-25 text-start">
+                        {{ profile.bio }}
+                    </p>
+                {% endif %}
+
+                <div class="mb-3">
+                    {% for skill in profile.get_skills_list %}
+                        <span class="skill-badge">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+                {% if profile.github_url %}
+                    <a href="{{ profile.github_url }}" target="_blank" class="btn btn-sm btn-dark-outline w-100 mb-3">
+                        <i class="bi bi-github me-1"></i> Профіль GitHub
+                    </a>
+                {% endif %}
+
+                <div class="row text-center pt-3 border-top border-secondary border-opacity-25">
+                    <div class="col-6">
+                        <div class="fs-4 fw-bold text-light">{{ total_boards }}</div>
+                        <small class="text-secondary">Дошок створено</small>
+                    </div>
+                    <div class="col-6">
+                        <div class="fs-4 fw-bold text-danger">{{ total_elements }}</div>
+                        <small class="text-secondary">Елементів на дошках</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма редагування профілю -->
+        <div class="col-lg-8">
+            <div class="sairi-panel">
+                <h5 class="mb-3"><i class="bi bi-pencil-square text-danger me-2"></i>Редагування профілю</h5>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">ПІБ / Ім’я для відображення</label>
+                            {{ form.full_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Посада / Спеціалізація</label>
+                            {{ form.role }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Організація / ВНЗ</label>
+                            {{ form.organization }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Місто</label>
+                            {{ form.location }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">Аватар (зображення)</label>
+                            {{ form.avatar }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-secondary">GitHub URL</label>
+                            {{ form.github_url }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-secondary">Навички (через кому)</label>
+                            {{ form.skills }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-secondary">Про себе</label>
+                            {{ form.bio }}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-cherry mt-4 px-4">
+                        <i class="bi bi-check2-circle me-1"></i> Зберегти зміни профілю
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

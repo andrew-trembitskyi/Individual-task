@@ -1,0 +1,84 @@
+{% extends 'board_app/base.html' %}
+
+{% block title %}Мої дошки — Sairi-project{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Ліва колонка: створення нової дошки -->
+        <div class="col-lg-4">
+            <div class="sairi-panel">
+                <h5 class="mb-3"><i class="bi bi-plus-square-fill text-danger me-2"></i>Нова робоча дошка</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Назва дошки</label>
+                        {{ form.title }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Опис</label>
+                        {{ form.description }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">Фонова сітка</label>
+                        {{ form.grid_style }}
+                    </div>
+                    <button type="submit" class="btn btn-cherry w-100">
+                        <i class="bi bi-easel2 me-1"></i> Створити дошку
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Права колонка: список дошок користувача -->
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Робочі простори ({{ boards.count }})</h4>
+            </div>
+
+            <div class="row g-3">
+                {% for board in boards %}
+                <div class="col-md-6">
+                    <div class="sairi-board-card">
+                        <a href="{% url 'board_detail' board.pk %}" class="text-decoration-none">
+                            <div class="board-preview-banner">
+                                <div class="board-preview-sticky"></div>
+                            </div>
+                        </a>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <a href="{% url 'board_detail' board.pk %}" class="text-decoration-none text-light">
+                                    <h5 class="mb-1">{{ board.title }}</h5>
+                                </a>
+                                <span class="badge bg-dark border border-secondary">{{ board.elements_count }} ел.</span>
+                            </div>
+                            <p class="small text-secondary mb-3 flex-grow-1">
+                                {{ board.description|default:"Без опису"|truncatechars:90 }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                                <small class="text-secondary">Оновлено: {{ board.updated_at|date:"d.m.Y H:i" }}</small>
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'board_detail' board.pk %}" class="btn btn-sm btn-cherry">Відкрити</a>
+                                    <form method="post" action="{% url 'board_delete' board.pk %}" onsubmit="return confirm('Видалити цю дошку?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="sairi-panel text-center py-5 text-secondary">
+                        У тебе ще немає дошок. Створи першу у формі зліва!
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
